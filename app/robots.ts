@@ -3,9 +3,10 @@ import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
 
 /**
- * The disallowed paths match the routes whose metadata already sets
- * `robots: { index: false }`. Keep the two in step: a page that is noindex in
- * its own metadata should be listed here too.
+ * Utility pages (/start, /queue, /terms, /brandbook) carry their own noindex
+ * tag. They are not disallowed here: a blocked crawler never sees noindex, so
+ * a linked URL can still show up as a bare result. Host is omitted because
+ * Google does not use it.
  */
 /** Required by `output: "export"`: the file is written once, at build time. */
 export const dynamic = "force-static";
@@ -17,9 +18,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/start/", "/queue/", "/terms/", "/brandbook/"],
     },
     sitemap: `${base}/sitemap.xml`,
-    host: base,
   };
 }

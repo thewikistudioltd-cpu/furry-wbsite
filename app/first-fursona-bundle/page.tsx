@@ -6,7 +6,7 @@ import { Crumbs, CtaPanel, TrustRow } from "@/components/blocks";
 import { JsonLd } from "@/components/JsonLd";
 import { Tbc } from "@/components/Tbc";
 import { pageMetadata } from "@/lib/metadata";
-import { vars } from "@/lib/site";
+import { listedPrice, vars } from "@/lib/site";
 import { serviceJsonLd } from "@/lib/structured-data";
 
 export const metadata: Metadata = pageMetadata({
@@ -39,6 +39,9 @@ const structuredData = serviceJsonLd({
   description:
     "A coordinated fursona reference sheet, profile icon and six stickers drawn by one named human artist.",
   path: "/first-fursona-bundle/",
+  lowPrice: listedPrice(vars.price_bundle),
+  highPrice: listedPrice(vars.price_bundle),
+  offerCount: 1,
 });
 
 export default function BundlePage() {

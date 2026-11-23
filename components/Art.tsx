@@ -11,6 +11,12 @@ import { art, artSrc } from "@/lib/artwork";
 
 export type Ratio = "4x3" | "1x1" | "3x4" | "16x9";
 
+function responsiveSrc(file: string, width: number) {
+  if (!file.endsWith(".webp") || width <= 800) return undefined;
+  const small = file.replace(/\.webp$/, "-800.webp");
+  return `/art/${small} 800w, /art/${file} ${width}w`;
+}
+
 type PlateProps = {
   art: string;
   ratio?: Ratio;
@@ -38,6 +44,10 @@ export function Plate({
     <span className={`plate plate-${ratio} ${tint ?? item.tint}${contain}`}>
       <img
         src={artSrc(key)}
+        srcSet={responsiveSrc(item.file, item.width)}
+        sizes={priority ? "(max-width: 800px) 92vw, 640px" : "(max-width: 800px) 92vw, 480px"}
+        width={item.width}
+        height={item.height}
         alt={decorative ? "" : item.alt}
         aria-hidden={decorative || undefined}
         loading={priority ? "eager" : "lazy"}
@@ -75,7 +85,14 @@ export function Sticker({ art: key, tint }: { art: string; tint?: string }) {
 
   return (
     <span className={`sticker ${tint ?? item.tint}`} title={item.title}>
-      <img src={artSrc(key)} alt={item.alt} loading="lazy" decoding="async" />
+      <img
+        src={artSrc(key)}
+        alt={item.alt}
+        width={item.width}
+        height={item.height}
+        loading="lazy"
+        decoding="async"
+      />
     </span>
   );
 }

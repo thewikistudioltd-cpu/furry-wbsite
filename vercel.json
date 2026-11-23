@@ -1,0 +1,25 @@
+{
+  "redirects": [
+    {
+      "source": "/blog/furry-ref-sheet-cost-2026",
+      "destination": "/blog/furry-ref-sheet-cost/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/furry-ref-sheet-cost-2026/",
+      "destination": "/blog/furry-ref-sheet-cost/",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/art/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
+      ]
+    }
+  ]
+}

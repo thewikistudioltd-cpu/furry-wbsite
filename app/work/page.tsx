@@ -49,7 +49,7 @@ export default function WorkPage() {
           <Crumbs trail={[{ label: "Home", href: "/" }, { label: "Work" }]} />
           <p className="eyebrow">The work</p>
           <h1 className="h-hero" style={{ fontSize: "clamp(2.3rem,4.4vw,3.4rem)" }}>
-            Real sheets, real characters
+            Furry art portfolio: real sheets, real characters
           </h1>
           <p className="lead">
             Every piece here was drawn by hand by a named artist, for a real character owner.

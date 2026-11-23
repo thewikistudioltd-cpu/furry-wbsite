@@ -1,11 +1,45 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 
 import { Note } from "@/components/blocks";
 import { Tbc } from "@/components/Tbc";
-import { site, vars } from "@/lib/site";
+import { contact, site, vars } from "@/lib/site";
+
+const SITE_KEY_URL = "/api/recaptcha/";
+
+declare global {
+  interface Window {
+    grecaptcha?: {
+      ready: (callback: () => void) => void;
+      execute: (siteKey: string, options: { action: string }) => Promise<string>;
+    };
+  }
+}
+
+function loadRecaptcha(siteKey: string) {
+  if (window.grecaptcha) return Promise.resolve();
+  return new Promise<void>((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = `https://www.google.com/recaptcha/api.js?render=${encodeURIComponent(siteKey)}`;
+    script.async = true;
+    script.onload = () => resolve();
+    script.onerror = () => reject(new Error("recaptcha"));
+    document.head.appendChild(script);
+  });
+}
+
+async function recaptchaToken(siteKey: string) {
+  await loadRecaptcha(siteKey);
+  const grecaptcha = window.grecaptcha;
+  if (!grecaptcha) throw new Error("recaptcha");
+  return new Promise<string>((resolve, reject) => {
+    grecaptcha.ready(() => {
+      grecaptcha.execute(siteKey, { action: "commission" }).then(resolve).catch(reject);
+    });
+  });
+}
 
 const PRODUCTS = [
   { value: "ref-sheet", label: "Ref sheet", price: vars.price_sheet_simple },
@@ -18,7 +52,7 @@ export function OrderForm() {
   /**
    * Links such as /start?product=icon and /start?artist=lunaflare come from the
    * product and artist pages, so the visitor does not pick twice. The page is a
-   * static export, so the parameters only exist on the client — the Suspense
+   * prerendered page, so the parameters only exist on the client — the Suspense
    * boundary in page.tsx covers the prerender.
    */
   const params = useSearchParams();
@@ -31,22 +65,80 @@ export function OrderForm() {
   const [artist, setArtist] = useState(
     site.artists.some((x) => x.slug === preArtist) ? preArtist : "",
   );
+  const [siteKey, setSiteKey] = useState("");
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
   const statusRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (sent) statusRef.current?.focus();
-  }, [sent]);
+    if (sent || error) statusRef.current?.focus();
+  }, [sent, error]);
+
+  useEffect(() => {
+    let active = true;
+    fetch(SITE_KEY_URL)
+      .then((response) => response.json())
+      .then((data: { siteKey?: string }) => {
+        if (active && data.siteKey) setSiteKey(data.siteKey);
+      })
+      .catch(() => undefined);
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setError("");
+    const form = event.currentTarget;
+    const files = form.querySelector<HTMLInputElement>("#refs")?.files;
+    if (files && files.length > 3) {
+      setError("Attach up to 3 reference images.");
+      return;
+    }
+    if (files) {
+      for (const file of files) {
+        if (file.size > 1_000_000) {
+          setError("Each reference image must be under 1 MB so it can be emailed.");
+          return;
+        }
+      }
+    }
+
+    if (!siteKey) {
+      setError(`The form is not ready yet. Email ${contact.email} instead.`);
+      return;
+    }
+
+    setSending(true);
+    try {
+      const body = new FormData(form);
+      body.set("recaptchaToken", await recaptchaToken(siteKey));
+      const response = await fetch("/api/commission/", { method: "POST", body });
+      const data = (await response.json().catch(() => null)) as { error?: string } | null;
+      if (!response.ok) {
+        setError(data?.error || `The request could not be sent. Email ${contact.email} instead.`);
+        return;
+      }
+      setSent(true);
+    } catch {
+      setError(`The request could not be sent. Email ${contact.email} instead.`);
+    } finally {
+      setSending(false);
+    }
+  }
 
   return (
-    <form
-      className="card"
-      style={{ padding: 32 }}
-      onSubmit={(e) => {
-        e.preventDefault();
-        setSent(true);
-      }}
-    >
+    <form className="card" style={{ padding: 32 }} onSubmit={onSubmit}>
+      <input
+        type="text"
+        name="company"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        style={{ position: "absolute", left: "-9999px" }}
+      />
       <div className="field">
         <span
           id="product-label"
@@ -117,7 +209,7 @@ export function OrderForm() {
       <div className="field">
         <label htmlFor="refs">Reference images</label>
         <span className="hint">
-          <Tbc>{`Old drawings, photos, color samples. Optional, up to ${vars.upload_limit} each.`}</Tbc>
+          Old drawings, photos, color samples. Optional, up to 3 images, 1 MB each.
         </span>
         <input
           className="input"
@@ -167,25 +259,44 @@ export function OrderForm() {
               style={{ color: "var(--blue-ink)", textDecoration: "underline", textUnderlineOffset: 3 }}
             >
               terms of service
+            </a>{" "}
+            and the{" "}
+            <a
+              href="/privacy"
+              style={{ color: "var(--blue-ink)", textDecoration: "underline", textUnderlineOffset: 3 }}
+            >
+              privacy policy
             </a>
             . This is a SFW request.
           </span>
         </label>
       </div>
 
-      <button className="btn btn-primary btn-block" type="submit" disabled={sent}>
-        Send my request
+      <button className="btn btn-primary btn-block" type="submit" disabled={sending || sent}>
+        {sending ? "Sending…" : "Send my request"}
       </button>
+      <p className="hint" style={{ marginTop: 12 }}>
+        Protected by reCAPTCHA. The Google{" "}
+        <a href="https://policies.google.com/privacy" rel="noopener noreferrer" target="_blank">
+          Privacy Policy
+        </a>{" "}
+        and{" "}
+        <a href="https://policies.google.com/terms" rel="noopener noreferrer" target="_blank">
+          Terms of Service
+        </a>{" "}
+        apply.
+      </p>
 
-      {sent && (
+      {(sent || error) && (
         <div ref={statusRef} tabIndex={-1} style={{ marginTop: 20 }}>
           <Note>
-            <strong>Not connected yet.</strong> This form does not send anything or take
-            payment. Wire it to your email service or CRM before launch, then replace this
-            message with:{" "}
-            <Tbc>
-              {`“Got it. Your artist will reply to your email within ${vars.reply_time} with a quote and a date.”`}
-            </Tbc>
+            {sent ? (
+              <Tbc>
+                {`Got it. Your artist will reply to your email within ${vars.reply_time} with a quote and a date.`}
+              </Tbc>
+            ) : (
+              error
+            )}
           </Note>
         </div>
       )}

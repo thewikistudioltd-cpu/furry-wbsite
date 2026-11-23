@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { legal, site } from "@/lib/site";
+import { legal, site, contact } from "@/lib/site";
 
 export function Footer() {
   const hasLegalDetails = [legal.entity, legal.company_number, legal.address].every(
@@ -20,8 +20,18 @@ export function Footer() {
             </Link>
             <p className="footer-about">
               A collective of human artists drawing fursona art. SFW only. No AI. Every
-              piece signed and credited.
+              piece signed and credited.{" "}
+              <a href={`mailto:${contact.email}`}>{contact.email}</a>
             </p>
+            <ul className="social-links">
+              {site.socials.map((item) => (
+                <li key={item.href}>
+                  <a href={item.href} target="_blank" rel="noopener noreferrer">
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
 
           {Object.entries(site.footer).map(([heading, links]) => (

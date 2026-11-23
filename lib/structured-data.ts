@@ -10,11 +10,34 @@ export function serviceJsonLd({
   name,
   description,
   path,
+  lowPrice,
+  highPrice,
+  offerCount,
 }: {
   name: string;
   description: string;
   path: string;
+  lowPrice: string;
+  highPrice: string;
+  offerCount: number;
 }) {
+  const offers =
+    lowPrice === highPrice
+      ? {
+          "@type": "Offer",
+          priceCurrency: "USD",
+          price: lowPrice,
+          url: absoluteUrl(path),
+        }
+      : {
+          "@type": "AggregateOffer",
+          priceCurrency: "USD",
+          lowPrice,
+          highPrice,
+          offerCount: String(offerCount),
+          url: absoluteUrl(path),
+        };
+
   return {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -28,6 +51,7 @@ export function serviceJsonLd({
       name: site.name,
       url: absoluteUrl("/"),
     },
+    offers,
   };
 }
 
@@ -36,11 +60,13 @@ export function articleJsonLd({
   description,
   path,
   image,
+  datePublished,
 }: {
   headline: string;
   description: string;
   path: string;
   image: string;
+  datePublished: string;
 }) {
   return {
     "@context": "https://schema.org",
@@ -49,6 +75,8 @@ export function articleJsonLd({
     description,
     url: absoluteUrl(path),
     image: absoluteUrl(image),
+    datePublished,
+    dateModified: datePublished,
     author: {
       "@type": "Organization",
       name: site.name,
@@ -90,5 +118,30 @@ export function profilePageJsonLd({
       image: absoluteUrl(image),
       sameAs,
     },
+  };
+}
+
+export function websiteJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: site.name,
+    url: absoluteUrl("/"),
+    description: site.tagline,
+  };
+}
+
+export function faqJsonLd(items: { question: string; answer: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
   };
 }

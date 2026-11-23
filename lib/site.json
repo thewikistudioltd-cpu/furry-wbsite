@@ -2,15 +2,19 @@
   "_note": "Every value the launch checklist still has to confirm lives here, so you change it once and the whole site updates. Values wrapped in [square brackets] are still unconfirmed placeholders and render with a dotted underline on the site.",
   "name": "Refpaw",
   "tagline": "A collective of human artists drawing fursona art. SFW only. No AI.",
-  "url": "https://refpaw.com",
+  "url": "https://www.refpaw.com",
   "locale": "en-US",
   "contact": {
-    "email": "hello@refpaw.com",
-    "telegram": "@refpaw",
-    "bluesky": "[refpaw.bsky.social]",
-    "furaffinity": "[refpaw]",
-    "discord": "[discord.gg/refpaw]"
+    "email": "info@refpaw.com"
   },
+  "socials": [
+    { "label": "Instagram", "href": "https://www.instagram.com/refp.aw/" },
+    { "label": "X", "href": "https://x.com/refpawart" },
+    { "label": "Bluesky", "href": "https://bsky.app/profile/refpaw.bsky.social" },
+    { "label": "Facebook", "href": "https://www.facebook.com/refpaw" },
+    { "label": "Pinterest", "href": "https://www.pinterest.com/refpaw/" },
+    { "label": "Ko-fi", "href": "https://ko-fi.com/refpaw" }
+  ],
   "legal": {
     "entity": "[legal entity name]",
     "company_number": "[company number]",
@@ -103,6 +107,10 @@
       {
         "label": "First fursona bundle",
         "href": "/first-fursona-bundle"
+      },
+      {
+        "label": "Prices",
+        "href": "/furry-commission-prices"
       }
     ],
     "Collective": [
@@ -125,6 +133,10 @@
       {
         "label": "Terms of service",
         "href": "/terms"
+      },
+      {
+        "label": "Privacy",
+        "href": "/privacy"
       }
     ],
     "Read": [

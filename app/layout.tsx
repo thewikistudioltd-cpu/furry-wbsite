@@ -58,11 +58,10 @@ const organizationJsonLd = {
   "@type": "Organization",
   name: site.name,
   url: site.url,
+  description: site.tagline,
   logo: `${site.url.replace(/\/$/, "")}/branding/refpaw-icon.svg`,
   email: site.contact.email,
-  sameAs: site.contact.telegram.startsWith("@")
-    ? [`https://t.me/${site.contact.telegram.slice(1)}`]
-    : [],
+  sameAs: site.socials.map((item) => item.href),
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

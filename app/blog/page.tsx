@@ -10,7 +10,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata: Metadata = pageMetadata({
   title: "Furry Commission Guides and Tips",
   description:
-    "Plain guides on ref sheets, prices, sticker packs and commissioning furry art safely.",
+    "Guides on furry ref sheet cost, what belongs on a sheet, and how to commission furry art safely from an artist you can name.",
   path: "/blog",
 });
 

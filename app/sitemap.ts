@@ -28,6 +28,8 @@ const STATIC_ROUTES: { path: string; priority: number }[] = [
   { path: "our-promise", priority: 0.6 },
   { path: "faq", priority: 0.6 },
   { path: "about", priority: 0.5 },
+  { path: "privacy", priority: 0.3 },
+  { path: "furry-commission-prices", priority: 0.8 },
   { path: "species", priority: 0.6 },
   { path: "blog", priority: 0.6 },
 ];

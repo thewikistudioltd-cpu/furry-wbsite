@@ -3,10 +3,13 @@ import Link from "next/link";
 
 import { ArtFigure, Plate } from "@/components/Art";
 import { CtaPanel, Faq, Step, TrustRow } from "@/components/blocks";
+import { JsonLd } from "@/components/JsonLd";
 import { Reveal } from "@/components/Reveal";
 import { Tbc } from "@/components/Tbc";
 import { artSrc } from "@/lib/artwork";
+import { posts } from "@/lib/blog";
 import { site, vars } from "@/lib/site";
+import { websiteJsonLd } from "@/lib/structured-data";
 
 const homeDescription =
   "Hand-drawn fursona ref sheets, icons and sticker packs from artists you can name. SFW only. No AI. Approve the sketch before color starts.";
@@ -68,13 +71,14 @@ const products = [
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={websiteJsonLd()} />
       <section className="hero atmosphere">
         <div className="wrap wrap-wide">
           <div className="hero-inner">
             <div className="hero-copy">
               <p className="eyebrow">Fursona art, drawn by hand</p>
               <h1 className="h-hero">
-                Your sona, drawn by a <span className="marker accent-pink">real artist</span>.
+                Furry commissions, drawn by a <span className="marker accent-pink">real artist</span>.
               </h1>
               <p className="lead">
                 Ref sheets, icons and sticker packs from artists you can name. You pick who
@@ -96,6 +100,8 @@ export default function HomePage() {
               <div className="hero-plate-main">
                 <img
                   src={artSrc("refsheet-coyote")}
+                  srcSet="/art/refsheet-coyote-800.webp 800w, /art/refsheet-coyote.webp 1400w"
+                  sizes="(max-width: 800px) 92vw, 640px"
                   alt="Reference sheet of a tan coyote character: four full-body views, a clothed version, head expressions and a color palette"
                   width={1400}
                   height={991}
@@ -215,6 +221,51 @@ export default function HomePage() {
             <ArtFigure art="refsheet-orca-canine" ratio="16x9" wide />
             <ArtFigure art="scene-beach-jeep" />
             <ArtFigure art="icon-halloween-cat" />
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="wrap wrap-wide">
+          <Reveal
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              gap: 24,
+              alignItems: "end",
+              marginBottom: 28,
+            }}
+          >
+            <div>
+              <p className="eyebrow eyebrow-yellow">Guides</p>
+              <h2 className="h-section" style={{ marginBottom: 0 }}>
+                Read this before you order
+              </h2>
+            </div>
+            <Link className="btn btn-ghost btn-sm" href="/blog">
+              All guides
+            </Link>
+          </Reveal>
+          <Reveal className="grid grid-3" stagger>
+            {posts
+              .filter((post) =>
+                [
+                  "furry-ref-sheet-cost",
+                  "what-to-put-on-fursona-ref-sheet",
+                  "commission-furry-art-safely",
+                ].includes(post.slug),
+              )
+              .map((post) => (
+                <article className="card card-hover post-card" key={post.slug}>
+                  <Plate art={post.art} ratio="16x9" credit={false} />
+                  <div className="card-body">
+                    <h3>
+                      <Link href={`/blog/${post.slug}`}>{post.title}</Link>
+                    </h3>
+                    <p>{post.summary}</p>
+                  </div>
+                </article>
+              ))}
           </Reveal>
         </div>
       </section>

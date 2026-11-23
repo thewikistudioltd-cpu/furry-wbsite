@@ -8,7 +8,7 @@ import { Reveal } from "@/components/Reveal";
 import { Tbc } from "@/components/Tbc";
 import { pageMetadata } from "@/lib/metadata";
 import { species } from "@/lib/species";
-import { vars } from "@/lib/site";
+import { listedPrice, vars } from "@/lib/site";
 import { serviceJsonLd } from "@/lib/structured-data";
 
 export const metadata: Metadata = pageMetadata({
@@ -49,6 +49,9 @@ const structuredData = serviceJsonLd({
   description:
     "A custom character reference sheet drawn by a named human artist, with character views, a color palette and expression details.",
   path: "/furry-ref-sheet-commission/",
+  lowPrice: listedPrice(vars.price_sheet_simple),
+  highPrice: listedPrice(vars.price_sheet_fursuit),
+  offerCount: 3,
 });
 
 export default function RefSheetPage() {
@@ -190,7 +193,7 @@ export default function RefSheetPage() {
                 rules set by its creator.
               </p>
               <div className="chip-row" style={{ marginTop: 22 }}>
-                {species.map((s) => (
+                {species.filter((s) => !s.noWorkYet).map((s) => (
                   <Link className="chip" href={`/species/${s.slug}`} key={s.slug}>
                     {s.name}
                   </Link>

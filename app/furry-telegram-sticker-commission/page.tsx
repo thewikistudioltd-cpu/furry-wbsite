@@ -6,7 +6,7 @@ import { Crumbs, CtaPanel, TrustRow } from "@/components/blocks";
 import { JsonLd } from "@/components/JsonLd";
 import { Tbc } from "@/components/Tbc";
 import { pageMetadata } from "@/lib/metadata";
-import { vars } from "@/lib/site";
+import { listedPrice, vars } from "@/lib/site";
 import { serviceJsonLd } from "@/lib/structured-data";
 
 export const metadata: Metadata = pageMetadata({
@@ -66,6 +66,9 @@ const structuredData = serviceJsonLd({
   description:
     "A custom set of hand-drawn fursona stickers for Telegram and Discord, created by a named human artist.",
   path: "/furry-telegram-sticker-commission/",
+  lowPrice: listedPrice(vars.price_stickers_6),
+  highPrice: listedPrice(vars.price_stickers_24),
+  offerCount: 3,
 });
 
 export default function StickerPage() {

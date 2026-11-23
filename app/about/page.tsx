@@ -5,7 +5,7 @@ import { Plate } from "@/components/Art";
 import { Crumbs, CtaPanel } from "@/components/blocks";
 import { Tbc } from "@/components/Tbc";
 import { pageMetadata } from "@/lib/metadata";
-import { contact, vars } from "@/lib/site";
+import { contact, site, vars } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
   title: "About Us: A Collective of Human Artists",
@@ -75,7 +75,7 @@ export default function AboutPage() {
               <h2 className="h-section">Get in touch</h2>
               <p>
                 <Tbc>
-                  {`Email ${contact.email}. Telegram ${contact.telegram}. We reply within ${vars.reply_time}.`}
+                  {`Email ${contact.email}. We reply within ${vars.reply_time}.`}
                 </Tbc>
               </p>
               <div className="btn-row">
@@ -83,6 +83,15 @@ export default function AboutPage() {
                   Email us
                 </a>
               </div>
+              <ul className="social-links social-links-ink">
+                {site.socials.map((item) => (
+                  <li key={item.href}>
+                    <a href={item.href} target="_blank" rel="noopener noreferrer">
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </div>

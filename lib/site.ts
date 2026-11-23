@@ -16,6 +16,8 @@ export type NavItem = {
 
 export type FooterLink = { label: string; href: string };
 
+export type SocialLink = { label: string; href: string };
+
 export type Artist = {
   slug: string;
   name: string;
@@ -36,6 +38,7 @@ export type Site = {
   url: string;
   locale: string;
   contact: Record<string, string>;
+  socials: SocialLink[];
   legal: Record<string, string>;
   vars: Record<string, string>;
   nav: NavItem[];
@@ -53,6 +56,11 @@ export const site: Site = {
 export const vars = site.vars;
 export const contact = site.contact;
 export const legal = site.legal;
+
+/** The number shown on the site, without the unconfirmed-placeholder brackets. */
+export function listedPrice(value: string): string {
+  return value.replace(/[[\]]/g, "");
+}
 
 export function artistBySlug(slug: string): Artist | undefined {
   return site.artists.find((a) => a.slug === slug);

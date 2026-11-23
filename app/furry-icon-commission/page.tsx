@@ -7,11 +7,11 @@ import { JsonLd } from "@/components/JsonLd";
 import { Reveal } from "@/components/Reveal";
 import { Tbc } from "@/components/Tbc";
 import { pageMetadata } from "@/lib/metadata";
-import { vars } from "@/lib/site";
+import { listedPrice, vars } from "@/lib/site";
 import { serviceJsonLd } from "@/lib/structured-data";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Furry Icon and PFP Commissions",
+  title: "Furry Icon Commissions for Telegram and Discord",
   description:
     "Get a hand-drawn furry icon for Telegram, Discord and Bluesky. Flat or shaded, with square and round crops. Drawn by a named artist.",
   path: "/furry-icon-commission",
@@ -54,6 +54,9 @@ const structuredData = serviceJsonLd({
   description:
     "A hand-drawn fursona headshot for profiles and chat apps, created by a named human artist.",
   path: "/furry-icon-commission/",
+  lowPrice: listedPrice(vars.price_icon_flat),
+  highPrice: listedPrice(vars.price_icon_shaded),
+  offerCount: 2,
 });
 
 export default function IconPage() {

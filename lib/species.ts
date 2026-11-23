@@ -3,6 +3,8 @@ export type Species = {
   name: string;
   title: string;
   intro: string;
+  /** unique meta description; wolf and fox must not share one template */
+  description: string;
   eyebrow: string;
   /** what the buyer should tell their artist */
   tell: string[];
@@ -29,6 +31,8 @@ export const species: Species[] = [
     eyebrow: "Species guide",
     intro:
       "Wolves are the most common fursona species, so the details are what set yours apart. Markings, ear shape, tail and eye color do the work.",
+    description:
+      "Commission a wolf fursona ref sheet that pins down markings, ear shape and eye color. Drawn by a named artist. SFW only, no AI.",
     tell: [
       "Base coat and marking colors",
       "Where the markings sit",
@@ -63,6 +67,8 @@ export const species: Species[] = [
     eyebrow: "Species guide",
     intro:
       "Foxes come in far more than red. Arctic, fennec, silver, marble and invented colorways all change the shape of the ears, tail and face.",
+    description:
+      "Commission a fox fursona ref sheet for red, arctic, fennec or invented coats, with the tail and ears settled first. SFW only, no AI.",
     tell: [
       "The type of fox",
       "Sock and tail-tip colors",
@@ -97,6 +103,8 @@ export const species: Species[] = [
     eyebrow: "Species guide",
     intro:
       "Dragons have the most parts to get right: horns, wings, scales, spines and tail. A ref sheet saves you from explaining them again for every future commission.",
+    description:
+      "Dragon fursona ref sheets that record horns, wings and tail before the next commission. Ask for matching portfolio work. SFW only, no AI.",
     tell: [
       "Western or Eastern body type",
       "Number and shape of horns",
@@ -126,6 +134,8 @@ export const species: Species[] = [
     eyebrow: "Species guide",
     intro:
       "A protogen is part animal, part machine, and the visor does most of the talking. A good protogen ref sheet shows the visor expressions as clearly as the body, because that is how other artists will read your character.",
+    description:
+      "Protogen ref sheets that treat the visor as the face and map where fur meets armor. Confirm species rules first. SFW only, no AI.",
     tell: [
       "Visor color and the expressions you use most",
       "The layout of fur and armour, and where they meet",

@@ -20,6 +20,8 @@ export type Artwork = {
   /** `contain` shows a whole ref sheet; `cover` fills the frame. */
   fit: "cover" | "contain";
   tint: string;
+  width: number;
+  height: number;
 };
 
 const entries = Object.fromEntries(

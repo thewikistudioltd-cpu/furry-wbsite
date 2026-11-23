@@ -24,7 +24,7 @@ export async function generateMetadata({
   if (!s) return {};
   return {
     title: `${s.name} Fursona Ref Sheet and Art Commissions`,
-    description: `Commission ${s.name.toLowerCase()} fursona art from an artist who knows the species. Ref sheets, icons and sticker packs. SFW only, no AI.`,
+    description: s.description,
     alternates: { canonical: `/species/${s.slug}` },
     robots: s.noWorkYet ? { index: false, follow: true } : undefined,
     openGraph: {
@@ -191,7 +191,7 @@ export default async function SpeciesPage({
             ))}
           </div>
           <div className="chip-row" style={{ marginTop: 36 }}>
-            {species.map((other) => (
+            {species.filter((other) => !other.noWorkYet).map((other) => (
               <Link className="chip" href={`/species/${other.slug}`} key={other.slug}>
                 {other.name}
               </Link>

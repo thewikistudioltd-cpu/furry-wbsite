@@ -1,6 +1,5 @@
 {
   "_note": "Artwork registry. Every image on the site is referenced from here so the alt text and the artist credit stay consistent. 'credit' must name the human artist who drew the piece. Source files came from the fury-arts drive folder supplied by the Refpaw owner; confirm the credit line and the permission to display each piece before launch.",
-
   "refsheet-coyote": {
     "file": "refsheet-coyote.webp",
     "title": "Coyote ref sheet",
@@ -8,7 +7,9 @@
     "credit": "LunaFlare",
     "cat": "sheets",
     "fit": "contain",
-    "tint": "tint-sun"
+    "tint": "tint-sun",
+    "width": 1400,
+    "height": 991
   },
   "refsheet-grey-wolf": {
     "file": "refsheet-grey-wolf.webp",
@@ -17,7 +18,9 @@
     "credit": "LunaFlare",
     "cat": "sheets",
     "fit": "contain",
-    "tint": "tint-mint"
+    "tint": "tint-mint",
+    "width": 1280,
+    "height": 760
   },
   "refsheet-orca-canine": {
     "file": "refsheet-orca-canine.webp",
@@ -26,7 +29,9 @@
     "credit": "LunaFlare",
     "cat": "sheets",
     "fit": "contain",
-    "tint": "tint-blue"
+    "tint": "tint-blue",
+    "width": 1400,
+    "height": 788
   },
   "refsheet-saarema": {
     "file": "refsheet-saarema.webp",
@@ -35,7 +40,9 @@
     "credit": "LunaFlare",
     "cat": "sheets",
     "fit": "contain",
-    "tint": "tint-pink"
+    "tint": "tint-pink",
+    "width": 1400,
+    "height": 982
   },
   "refsheet-fox-winter": {
     "file": "refsheet-fox-winter.webp",
@@ -44,7 +51,9 @@
     "credit": "LunaFlare",
     "cat": "sheets",
     "fit": "contain",
-    "tint": "tint-blue"
+    "tint": "tint-blue",
+    "width": 1280,
+    "height": 727
   },
   "refsheet-crimson-lizard": {
     "file": "refsheet-crimson-lizard.webp",
@@ -53,7 +62,9 @@
     "credit": "LunaFlare",
     "cat": "sheets",
     "fit": "contain",
-    "tint": "tint-blue"
+    "tint": "tint-blue",
+    "width": 1280,
+    "height": 501
   },
   "refsheet-violet-hyena": {
     "file": "refsheet-violet-hyena.webp",
@@ -62,7 +73,9 @@
     "credit": "LunaFlare",
     "cat": "sheets",
     "fit": "contain",
-    "tint": "tint-pink"
+    "tint": "tint-pink",
+    "width": 1080,
+    "height": 486
   },
   "refsheet-monochrome-wolf": {
     "file": "refsheet-monochrome-wolf.webp",
@@ -71,46 +84,54 @@
     "credit": "LunaFlare",
     "cat": "sheets",
     "fit": "contain",
-    "tint": "tint-blue"
+    "tint": "tint-blue",
+    "width": 1024,
+    "height": 337
   },
-
   "sticker-coyote-grin": {
-    "file": "sticker-coyote-grin.png",
+    "file": "sticker-coyote-grin.webp",
     "title": "Grin",
     "alt": "Sticker of a tan coyote character grinning widely",
     "credit": "LunaFlare",
     "cat": "icons",
     "fit": "contain",
-    "tint": "tint-sun"
+    "tint": "tint-sun",
+    "width": 512,
+    "height": 512
   },
   "sticker-coyote-laugh": {
-    "file": "sticker-coyote-laugh.png",
+    "file": "sticker-coyote-laugh.webp",
     "title": "Laughing",
     "alt": "Sticker of a tan coyote character laughing with eyes half closed",
     "credit": "LunaFlare",
     "cat": "icons",
     "fit": "contain",
-    "tint": "tint-mint"
+    "tint": "tint-mint",
+    "width": 512,
+    "height": 512
   },
   "sticker-coyote-wink": {
-    "file": "sticker-coyote-wink.png",
+    "file": "sticker-coyote-wink.webp",
     "title": "Tongue out",
     "alt": "Sticker of a tan coyote character winking with its tongue out",
     "credit": "LunaFlare",
     "cat": "icons",
     "fit": "contain",
-    "tint": "tint-pink"
+    "tint": "tint-pink",
+    "width": 512,
+    "height": 512
   },
   "sticker-coyote-angry": {
-    "file": "sticker-coyote-angry.png",
+    "file": "sticker-coyote-angry.webp",
     "title": "Angry",
     "alt": "Sticker of a tan coyote character snarling with bared teeth",
     "credit": "LunaFlare",
     "cat": "icons",
     "fit": "contain",
-    "tint": "tint-blue"
+    "tint": "tint-blue",
+    "width": 512,
+    "height": 512
   },
-
   "icon-bust-coyote": {
     "file": "icon-bust-coyote.webp",
     "title": "Coyote bust",
@@ -118,7 +139,9 @@
     "credit": "LunaFlare",
     "cat": "icons",
     "fit": "cover",
-    "tint": "tint-sun"
+    "tint": "tint-sun",
+    "width": 1202,
+    "height": 1400
   },
   "icon-halloween-cat": {
     "file": "icon-halloween-cat.webp",
@@ -127,9 +150,10 @@
     "credit": "LunaFlare",
     "cat": "icons",
     "fit": "cover",
-    "tint": "tint-sun"
+    "tint": "tint-sun",
+    "width": 1080,
+    "height": 1153
   },
-
   "art-samurai-fox": {
     "file": "art-samurai-fox.webp",
     "title": "Samurai fox",
@@ -137,7 +161,9 @@
     "credit": "LunaFlare",
     "cat": "illustration",
     "fit": "cover",
-    "tint": "tint-pink"
+    "tint": "tint-pink",
+    "width": 971,
+    "height": 1400
   },
   "art-magazine-cover": {
     "file": "art-magazine-cover.webp",
@@ -146,7 +172,9 @@
     "credit": "LunaFlare",
     "cat": "illustration",
     "fit": "cover",
-    "tint": "tint-pink"
+    "tint": "tint-pink",
+    "width": 1122,
+    "height": 1400
   },
   "art-moon-badger": {
     "file": "art-moon-badger.webp",
@@ -155,7 +183,9 @@
     "credit": "LunaFlare",
     "cat": "illustration",
     "fit": "cover",
-    "tint": "tint-blue"
+    "tint": "tint-blue",
+    "width": 791,
+    "height": 1093
   },
   "scene-beach-jeep": {
     "file": "scene-beach-jeep.webp",
@@ -164,7 +194,9 @@
     "credit": "LunaFlare",
     "cat": "illustration",
     "fit": "cover",
-    "tint": "tint-blue"
+    "tint": "tint-blue",
+    "width": 684,
+    "height": 385
   },
   "scene-waterfall": {
     "file": "scene-waterfall.webp",
@@ -173,7 +205,9 @@
     "credit": "LunaFlare",
     "cat": "illustration",
     "fit": "cover",
-    "tint": "tint-blue"
+    "tint": "tint-blue",
+    "width": 1280,
+    "height": 916
   },
   "scene-portal-wolf": {
     "file": "scene-portal-wolf.webp",
@@ -182,7 +216,9 @@
     "credit": "LunaFlare",
     "cat": "illustration",
     "fit": "cover",
-    "tint": "tint-sun"
+    "tint": "tint-sun",
+    "width": 1400,
+    "height": 1200
   },
   "scene-forest-wolves": {
     "file": "scene-forest-wolves.webp",
@@ -191,7 +227,9 @@
     "credit": "LunaFlare",
     "cat": "illustration",
     "fit": "cover",
-    "tint": "tint-mint"
+    "tint": "tint-mint",
+    "width": 1400,
+    "height": 1211
   },
   "scene-moonlight-pair": {
     "file": "scene-moonlight-pair.webp",
@@ -200,7 +238,9 @@
     "credit": "LunaFlare",
     "cat": "illustration",
     "fit": "cover",
-    "tint": "tint-blue"
+    "tint": "tint-blue",
+    "width": 1400,
+    "height": 665
   },
   "scene-forest-walk": {
     "file": "scene-forest-walk.webp",
@@ -209,7 +249,9 @@
     "credit": "LunaFlare",
     "cat": "illustration",
     "fit": "cover",
-    "tint": "tint-mint"
+    "tint": "tint-mint",
+    "width": 791,
+    "height": 385
   },
   "scene-beach-tiger": {
     "file": "scene-beach-tiger.webp",
@@ -218,6 +260,8 @@
     "credit": "LunaFlare",
     "cat": "illustration",
     "fit": "cover",
-    "tint": "tint-sun"
+    "tint": "tint-sun",
+    "width": 642,
+    "height": 791
   }
 }

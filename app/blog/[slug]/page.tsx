@@ -54,6 +54,7 @@ export default async function BlogPostPage({
     description: post.summary,
     path: `/blog/${post.slug}/`,
     image: artSrc(post.art),
+    datePublished: post.published,
   });
 
   return (
@@ -73,6 +74,10 @@ export default async function BlogPostPage({
             {post.title}
           </h1>
           <p className="lead">{post.summary}</p>
+          <p className="post-meta">
+            Published <time dateTime={post.published}>November 17, 2026</time>
+            {" · "}Written by Refpaw
+          </p>
         </div>
       </section>
 
@@ -86,12 +91,25 @@ export default async function BlogPostPage({
             {post.sections.map((s) => (
               <section key={s.heading}>
                 <h2>{s.heading}</h2>
-                <p>{s.body}</p>
+                {s.paragraphs.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
               </section>
             ))}
           </article>
 
           <div className="card" style={{ padding: 26, marginTop: 44 }}>
+            <h2 className="h-card">Related guides</h2>
+            <ul style={{ margin: "12px 0 0", paddingLeft: 18, lineHeight: 1.7 }}>
+              {post.related.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href}>{item.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="card" style={{ padding: 26, marginTop: 18 }}>
             <h2 className="h-card">Next step</h2>
             <p style={{ color: "var(--ink-soft)", fontSize: 15, marginTop: 8 }}>
               Everything on Refpaw is drawn by a named human artist, SFW only, with a sketch
