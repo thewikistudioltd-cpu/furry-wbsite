@@ -26,12 +26,12 @@ export async function generateMetadata({
   return {
     title: `${artist.name}, Furry Artist`,
     description: `${artist.name} draws fursona ref sheets, icons and illustrations. ${artist.style}. See recent work and commission them through Refpaw.`,
-    alternates: { canonical: `/artists/${artist.slug}` },
+    alternates: { canonical: `/artists/${artist.slug}/` },
     openGraph: {
       type: "profile",
       title: `${artist.name}, Furry Artist`,
       description: `${artist.name} draws fursona ref sheets, icons and illustrations through Refpaw.`,
-      url: `/artists/${artist.slug}`,
+      url: `/artists/${artist.slug}/`,
       images: [artSrc(artist.avatar)],
     },
   };
