@@ -94,6 +94,7 @@ export async function POST(request: Request) {
   const name = text(form, "name", 200);
   const email = text(form, "email", 200);
   const chat = text(form, "chat", 200);
+  const source = text(form, "source", 80);
   if (text(form, "company", 200)) {
     return NextResponse.json({ ok: true });
   }
@@ -153,6 +154,7 @@ export async function POST(request: Request) {
     `Name: ${name}`,
     `Email: ${email}`,
     `Chat: ${chat || "None"}`,
+    `Source: ${source || "Not specified"}`,
     "",
     "Description:",
     describe,
