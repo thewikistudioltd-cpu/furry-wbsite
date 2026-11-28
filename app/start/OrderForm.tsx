@@ -248,6 +248,24 @@ export function OrderForm() {
         <span className="hint">Optional. Only used to talk about this order.</span>
         <input className="input" id="chat" name="chat" type="text" />
       </div>
+      <div className="field">
+      <label htmlFor="source">How did you hear about us?</label>
+        <span className="hint">Optional. Helps us know where to post more art.</span>
+        <select className="select" id="source" name="source" defaultValue="">
+        <option value="">Prefer not to say</option>
+          <option value="google">Google search</option>
+          <option value="bluesky">Bluesky</option>
+          <option value="instagram">Instagram</option>
+          <option value="facebook">Facebook</option>
+          <option value="pinterest">Pinterest</option>
+          <option value="reddit">Reddit</option>
+          <option value="x">X (Twitter)</option>
+          <option value="tiktok">TikTok</option>
+          <option value="kofi">Ko-fi</option>
+          <option value="friend">A friend told me</option>
+          <option value="other">Somewhere else</option>
+        </select>
+      </div>
 
       <div className="field">
         <label className="checkbox">
