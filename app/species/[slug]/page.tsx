@@ -25,13 +25,13 @@ export async function generateMetadata({
   return {
     title: `${s.name} Fursona Ref Sheet and Art Commissions`,
     description: s.description,
-    alternates: { canonical: `/species/${s.slug}` },
+    alternates: { canonical: `/species/${s.slug}/` },
     robots: s.noWorkYet ? { index: false, follow: true } : undefined,
     openGraph: {
       type: "website",
       title: `${s.name} Fursona Ref Sheet and Art Commissions`,
       description: s.intro,
-      url: `/species/${s.slug}`,
+      url: `/species/${s.slug}/`,
       images: [artSrc(s.sheet)],
     },
   };
