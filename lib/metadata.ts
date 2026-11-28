@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
 
-
 import { site } from "@/lib/site";
 
-
 const defaultImage = "/branding/social-cover-1200x630.png";
-
 
 export function pageMetadata({
   title,
