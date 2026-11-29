@@ -262,6 +262,17 @@
     "fit": "cover",
     "tint": "tint-sun",
     "width": 642,
-    "height": 791
+    "height": 791,
+  "scene-blue-dragon": {
+    "file": "scene-blue-dragon.webp",
+    "title": "Aurora dragon",
+    "alt": "Full-body illustration of a muscular blue dragon character with cream wings and gold jewellery, standing on a rock under a green aurora sky",
+    "credit": "Refpaw",
+    "cat": "illustration",
+    "fit": "cover",
+    "tint": "tint-mint",
+    "width": 1280,
+    "height": 1280
+  }
   }
 }
