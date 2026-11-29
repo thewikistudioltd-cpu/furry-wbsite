@@ -33,6 +33,7 @@ const items = [
   { key: "refsheet-crimson-lizard", wide: true },
   { key: "scene-forest-walk" },
   { key: "scene-beach-tiger" },
+  { key: "scene-blue-dragon" },
   { key: "refsheet-violet-hyena", wide: true },
   { key: "refsheet-fox-winter" },
   { key: "sticker-coyote-grin" },
