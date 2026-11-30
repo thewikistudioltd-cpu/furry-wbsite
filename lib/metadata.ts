@@ -15,17 +15,20 @@ export function pageMetadata({
   path: string;
   image?: string;
 }): Metadata {
+  /** Live URLs end in "/" (trailingSlash: true), so canonicals must use the
+   * slash form — the no-slash form only redirects to it. */
+  const canonical = path === "/" || path.endsWith("/") ? path : `${path}/`;
   return {
     title,
     description,
-    alternates: { canonical: path },
+    alternates: { canonical },
     openGraph: {
       type: "website",
       siteName: site.name,
       locale: site.locale.replace("-", "_"),
       title: `${title} | ${site.name}`,
       description,
-      url: path,
+      url: canonical,
       images: [image],
     },
     twitter: {

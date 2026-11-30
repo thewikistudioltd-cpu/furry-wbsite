@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { DM_Sans, Fredoka } from "next/font/google";
+import Script from "next/script";
 
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
@@ -69,6 +70,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${fredoka.variable} ${dmSans.variable}`}>
       <body>
         <JsonLd data={organizationJsonLd} />
+        {/* Vercel Web Analytics — served by Vercel once Web Analytics is enabled on the project. */}
+        <Script src="/_vercel/insights/script.js" strategy="afterInteractive" />
         <a className="skip-link" href="#main">
           Skip to content
         </a>
